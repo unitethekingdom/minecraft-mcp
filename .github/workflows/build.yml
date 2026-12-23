@@ -1,0 +1,28 @@
+name: Build and Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build agent JAR
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: Run smoke tests
+        run: python tests/smoke.py
