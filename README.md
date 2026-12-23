@@ -30,25 +30,6 @@
 
 ---
 
-## Архитектура
-
-```mermaid
-flowchart LR
-    AI["MCP-клиент<br/>(Antigravity / Codex / любой Streamable HTTP)"]
-    HTTP["McpServer (HTTP/1.1)<br/>127.0.0.1:25585/mcp"]
-    AGENT["minecraftmcp.Agent<br/>(-javaagent premain)"]
-    MC["Minecraft Client<br/>(main thread)"]
-
-    AI -- "POST JSON-RPC 2.0" --> HTTP
-    HTTP --> AGENT
-    AGENT -- "Executor + reflection" --> MC
-    MC -- "Position / Screenshot PNG / sendCommand" --> AGENT
-    AGENT --> HTTP
-    HTTP -- "JSON / base64 PNG" --> AI
-```
-
----
-
 ## Быстрый старт
 
 ### 1. Скачайте готовый JAR
